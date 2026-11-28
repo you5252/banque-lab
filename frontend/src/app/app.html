@@ -1,0 +1,17 @@
+<header class="entete">
+  <a class="logo" routerLink="/" data-testid="nav-logo">🏦 BanqueLab</a>
+  <nav aria-label="Navigation principale">
+    <a
+      routerLink="/"
+      routerLinkActive="actif"
+      [routerLinkActiveOptions]="{ exact: true }"
+      data-testid="nav-accueil"
+      >Mes comptes</a
+    >
+    <a routerLink="/virement" routerLinkActive="actif" data-testid="nav-virement">Virement</a>
+  </nav>
+</header>
+
+<main class="contenu">
+  <router-outlet />
+</main>

@@ -1,0 +1,27 @@
+<h1 data-testid="accueil-titre">Mes comptes</h1>
+
+<section class="carte">
+  <h2>Comptes de démonstration</h2>
+  <p class="discret">Ces comptes existent une fois le script <code>generate-data.sql</code> exécuté.</p>
+  <ul data-testid="comptes-demo">
+    @for (compte of comptesDemo; track compte.id) {
+      <li data-testid="compte-demo">
+        <a [routerLink]="['/comptes', compte.id]" [attr.data-testid]="'compte-demo-lien-' + compte.numero">
+          Compte n°{{ compte.numero }}
+        </a>
+        <span class="discret"> · {{ compte.particularite }}</span>
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="carte">
+  <h2>Consulter un autre compte</h2>
+  <form (submit)="consulter($event)" data-testid="recherche-form">
+    <div class="champ">
+      <label for="recherche-id">Identifiant du compte (UUID)</label>
+      <input id="recherche-id" class="mono" type="text" [formControl]="recherche" data-testid="recherche-id" />
+    </div>
+    <button class="bouton" type="submit" data-testid="recherche-valider">Consulter</button>
+  </form>
+</section>

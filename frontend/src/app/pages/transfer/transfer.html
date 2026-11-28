@@ -1,0 +1,75 @@
+<h1 data-testid="virement-titre">Nouveau virement</h1>
+
+<form class="carte" [formGroup]="formulaire" (ngSubmit)="valider()" novalidate data-testid="virement-form">
+  <div class="champ">
+    <label for="virement-source">Compte à débiter (UUID)</label>
+    <input
+      id="virement-source"
+      class="mono"
+      type="text"
+      formControlName="fromAccountId"
+      data-testid="virement-compte-source"
+    />
+  </div>
+
+  <div class="champ">
+    <label for="virement-destinataire">Compte à créditer (UUID)</label>
+    <input
+      id="virement-destinataire"
+      class="mono"
+      type="text"
+      formControlName="toAccountId"
+      data-testid="virement-compte-destinataire"
+    />
+  </div>
+
+  <div class="champ">
+    <label for="virement-montant">Montant (EUR)</label>
+    <input
+      id="virement-montant"
+      type="number"
+      step="0.01"
+      formControlName="amount"
+      data-testid="virement-montant"
+    />
+  </div>
+
+  <!-- TÂCHE F3 : remplacer ce message global par un message précis sous chaque champ. -->
+  @if (formulaireIncomplet()) {
+    <div class="message erreur" role="alert" data-testid="virement-erreur-formulaire">
+      Tous les champs sont obligatoires.
+    </div>
+  }
+
+  <button class="bouton" type="submit" [disabled]="envoiEnCours()" data-testid="virement-valider">
+    Valider le virement
+  </button>
+</form>
+
+@if (erreur(); as erreur) {
+  <div class="message erreur" role="alert" data-testid="virement-erreur-api">
+    <strong data-testid="virement-erreur-titre">{{ erreur.titre }}</strong>
+    @if (erreur.detail) {
+      <div data-testid="virement-erreur-detail">{{ erreur.detail }}</div>
+    }
+  </div>
+}
+
+<!-- TÂCHE F4 : remplacer ce bloc par une redirection vers un écran de confirmation. -->
+@if (resultat(); as virement) {
+  <div class="message succes" role="status" data-testid="virement-succes">
+    <strong>Virement effectué</strong>
+    <div>
+      Montant :
+      <span data-testid="virement-succes-montant" [attr.data-montant]="virement.amount">{{
+        virement.amount | currency: virement.currency
+      }}</span>
+    </div>
+    <div>
+      Référence : <span class="mono" data-testid="virement-reference">{{ virement.transferId }}</span>
+    </div>
+    <a [routerLink]="['/comptes', virement.fromAccountId]" data-testid="virement-voir-compte">
+      Voir le compte débité
+    </a>
+  </div>
+}
