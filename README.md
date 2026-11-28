@@ -8,7 +8,7 @@ Projet d'apprentissage dans le domaine bancaire, construit à deux (une dev + un
 | Traitements de masse | Spring Batch 5 |
 | Messagerie | Apache Kafka (producer / consumer), Kafka UI |
 | Architecture | Microservices, chacun en **architecture hexagonale** (vérifiée par ArchUnit) |
-| Front | Angular 22 (à créer au Sprint 6) |
+| Front | Angular 22 (socle fourni, tâches dans [`frontend/README.md`](frontend/README.md)) |
 | Tests | JUnit 5, AssertJ, Cucumber/Gherkin (FR), Playwright, Selenium, k6 (charge) |
 | DevOps | Docker, Jenkins (pipeline CI + pipeline CD), Kubernetes (Kustomize) |
 
@@ -22,7 +22,7 @@ banque-lab/
 │   ├── account-service/   comptes + virements (REST, JPA, producer Kafka)   ✅ fourni
 │   ├── batch-service/     import massif d'opérations (Spring Batch)         ✅ fourni
 │   └── fraud-service/     détection de fraude (consumer Kafka)              🛠️ Sprint 4
-├── frontend/              application Angular 22                            🛠️ Sprint 6
+├── frontend/              application Angular 22 (socle + tâches F1 à F9)   🛠️ Sprint 6
 ├── tests/
 │   ├── playwright/        tests API (fournis) puis UI
 │   ├── perf/              tests de charge k6
@@ -38,6 +38,21 @@ banque-lab/
 
 **Pré-requis** : JDK 21, Maven 3.9+, Docker Desktop, Node 22, Python 3.
 
+### Tout lancer d'un coup
+
+Depuis la racine du dépôt :
+
+```bash
+npm install     # une seule fois : installe aussi les dépendances du front
+npm start       # Docker (PostgreSQL, Kafka) + API des comptes + front Angular
+```
+
+→ Front : http://localhost:4200 · Swagger : http://localhost:8081/swagger-ui.html
+
+`Ctrl+C` arrête l'API et le front ; `npm stop` arrête ensuite les conteneurs Docker. Les ports 8081 et 4200 doivent être libres.
+
+### Ou étape par étape
+
 ```bash
 # 1. Infrastructure locale (PostgreSQL, Kafka, Kafka UI)
 docker compose up -d
@@ -52,6 +67,10 @@ docker exec -it banque-postgres psql -U banque -d banque_account -f /scripts/gen
 
 # 4. Tests d'API Playwright
 cd tests/playwright && npm install && npx playwright install && npm run test:api
+
+# 5. Front Angular (pour les tests UI Selenium / Playwright)
+cd frontend && npm install && npm start
+#   → http://localhost:4200
 ```
 
 **Comptes de démo** (identifiants fixes, créés par le script SQL) :

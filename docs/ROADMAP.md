@@ -269,6 +269,8 @@ Explorer les tables `batch_job_execution` et `batch_step_execution` (read_count,
 
 ## Sprint 6 · Front Angular 22 + tests UI
 
+> ℹ️ Un socle est déjà fourni dans `frontend/` (projet, proxy, accueil, détail d'un compte, virement basique, `data-testid`) pour que les tests UI puissent commencer. S6-1 est donc fait ; S6-2 et S6-3 sont découpés en tâches F1 à F9 dans [`frontend/README.md`](../frontend/README.md), qui liste aussi les `data-testid` pour la testeuse.
+
 ### S6-1 · Créer le front 👩‍💻 DEV
 💡 Lis `docs/GUIDE-ANGULAR-6-A-22.md`. Depuis Angular 6, tout a changé : plus de `NgModule` obligatoire, des *signals*, le nouveau *control flow* `@if`/`@for`, le mode *zoneless* par défaut et Vitest pour les tests unitaires.
 🛠️ `npx @angular/cli@22 new frontend --style=scss --routing` à la racine du dépôt. Ajouter un `proxy.conf.json` vers `localhost:8081`.

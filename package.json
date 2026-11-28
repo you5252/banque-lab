@@ -1,0 +1,17 @@
+{
+  "name": "banque-lab",
+  "private": true,
+  "description": "Lance tout BanqueLab en local avec une seule commande : npm start",
+  "scripts": {
+    "postinstall": "npm --prefix frontend install",
+    "infra": "docker compose up -d --wait",
+    "api": "mvn -f services/account-service/pom.xml spring-boot:run",
+    "front": "npm --prefix frontend start",
+    "prestart": "npm run infra",
+    "start": "concurrently --kill-others --names api,front --prefix-colors blue,green \"npm:api\" \"npm:front\"",
+    "stop": "docker compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

@@ -1,0 +1,92 @@
+:root {
+  --bleu: #0b3d91;
+  --bleu-clair: #e8eefb;
+  --texte: #1c2333;
+  --gris: #5b6478;
+  --bordure: #d5dae6;
+  --vert: #1a7f4b;
+  --rouge: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texte);
+  background: #f5f7fb;
+}
+
+a {
+  color: var(--bleu);
+}
+
+h1 {
+  margin-top: 0;
+}
+
+.carte {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+
+  input {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    font: inherit;
+  }
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--bleu);
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.message {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+
+  &.erreur {
+    background: #fdecea;
+    color: var(--rouge);
+  }
+
+  &.succes {
+    background: #e6f4ec;
+    color: var(--vert);
+  }
+}
+
+.discret {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+}

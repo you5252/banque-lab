@@ -1,0 +1,38 @@
+<p><a routerLink="/" data-testid="compte-retour">← Mes comptes</a></p>
+<h1 data-testid="compte-titre">Détail du compte</h1>
+
+@if (compte.isLoading()) {
+  <p data-testid="compte-chargement">Chargement…</p>
+} @else if (erreur(); as erreur) {
+  <div class="message erreur" role="alert" data-testid="compte-erreur">
+    <strong data-testid="compte-erreur-titre">{{ erreur.titre }}</strong>
+    @if (erreur.detail) {
+      <div data-testid="compte-erreur-detail">{{ erreur.detail }}</div>
+    }
+  </div>
+} @else if (compte.hasValue()) {
+  @let c = compte.value();
+  <section class="carte" data-testid="compte-carte">
+    <dl>
+      <dt>Identifiant</dt>
+      <dd class="mono" data-testid="compte-id">{{ c.id }}</dd>
+
+      <dt>IBAN</dt>
+      <!-- TÂCHE F2 : afficher l'IBAN par groupes de 4 caractères avec un pipe maison. -->
+      <dd class="mono" data-testid="compte-iban">{{ c.iban }}</dd>
+
+      <dt>Solde</dt>
+      <dd data-testid="compte-solde" [attr.data-montant]="c.balance">
+        {{ c.balance | currency: c.currency }}
+      </dd>
+
+      <dt>Statut</dt>
+      <dd data-testid="compte-statut" [attr.data-statut]="c.status">{{ libellesStatut[c.status] }}</dd>
+    </dl>
+
+    <!-- TÂCHE F1 : ce lien ne doit pas être proposé si le compte n'est pas actif. -->
+    <a class="bouton" routerLink="/virement" [queryParams]="{ from: c.id }" data-testid="compte-faire-virement">
+      Faire un virement
+    </a>
+  </section>
+}
